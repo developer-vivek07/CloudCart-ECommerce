@@ -40,9 +40,19 @@ public class CategoryController {
         return categoryService.updateCategory(id, category);
     }
 
+    @PatchMapping("/{id}/status")
+    public Category updateCategoryStatus(
+            @PathVariable Long id,
+            @RequestParam boolean active) {
+
+        Category category = categoryService.getCategoryById(id);
+        category.setActive(active);
+
+        return categoryService.updateCategory(id, category);
+    }
+
     @DeleteMapping("/{id}")
     public void deleteCategory(@PathVariable Long id) {
         categoryService.deleteCategory(id);
     }
-    
 }

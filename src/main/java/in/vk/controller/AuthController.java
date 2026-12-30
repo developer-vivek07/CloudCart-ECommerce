@@ -3,6 +3,7 @@ package in.vk.controller;
 
 import java.util.Map;
 
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -31,20 +32,22 @@ public class AuthController {
         this.jwtService = jwtService;
     }
 
-    // User Login API
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
 
-        // Find user by email
         User user = userRepository.findByEmail(request.getEmail());
 
-        // Check user exists
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("message", "Invalid email or password"));
         }
+        
+     // Check whether account is active
+        if (!user.isActive()) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("message", "Your account is deactivated. Contact admin."));
+        }
 
-        // Verify password
         if (!passwordEncoder.matches(
                 request.getPassword(), user.getPassword())) {
 
@@ -52,14 +55,16 @@ public class AuthController {
                     .body(Map.of("message", "Invalid email or password"));
         }
 
-        // Generate JWT token
         String token = jwtService.generateToken(user.getEmail());
 
-        // Return token
         return ResponseEntity.ok(
                 Map.of(
                     "token", token,
                     "type", "Bearer",
+                    "userId", user.getId(),
+                    "fullName", user.getFullName(),
+                    "email", user.getEmail(),
+                    "role", user.getRole(),
                     "message", "Login successful"
                 )
         );

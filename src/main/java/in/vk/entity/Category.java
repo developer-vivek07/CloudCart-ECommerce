@@ -15,6 +15,8 @@ public class Category {
 
     private String description;
 
+    private boolean active = true;
+
     public Category() {
     }
 
@@ -40,5 +42,13 @@ public class Category {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

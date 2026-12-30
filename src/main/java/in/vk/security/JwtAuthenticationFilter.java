@@ -3,6 +3,7 @@ package in.vk.security;
 
 import java.io.IOException;
 
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -77,7 +78,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 System.out.println("Token Valid: " + valid);
 
-                if (valid) {
+                if (valid && userDetails.isEnabled()) {
+
+                  
 
                     // Step 7: Create authentication object
                     UsernamePasswordAuthenticationToken authentication =
@@ -99,8 +102,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     System.out.println("Authentication Successful!");
 
                 } else {
+                    System.out.println(
+                        "Token Validation Failed or Account Disabled!"
+                    );
 
-                    System.out.println("Token Validation Failed!");
+                    SecurityContextHolder.clearContext();
                 }
             }
 

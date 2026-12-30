@@ -78,7 +78,17 @@ public class CartServiceImpl implements CartService {
             throw new RuntimeException("Quantity must be greater than zero");
         }
 
-        Cart cart = getCartByUserId(userId);
+        Cart cart = cartRepository.findByUserId(userId)
+                .orElseGet(() -> {
+                    User user = userRepository.findById(userId)
+                            .orElseThrow(() ->
+                                new RuntimeException("User not found"));
+
+                    Cart newCart = new Cart();
+                    newCart.setUser(user);
+
+                    return cartRepository.save(newCart);
+                });
 
         Product product = productRepository.findById(productId)
                 .orElseThrow(() ->
@@ -105,6 +115,10 @@ public class CartServiceImpl implements CartService {
         item.setCart(cart);
         item.setProduct(product);
         item.setQuantity(newQuantity);
+
+        if (!cart.getCartItems().contains(item)) {
+            cart.getCartItems().add(item);
+        }
 
         cartItemRepository.save(item);
 

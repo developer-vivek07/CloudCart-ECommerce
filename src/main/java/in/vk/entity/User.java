@@ -20,7 +20,11 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
     private String role = "CUSTOMER";
+    
+    @Column(nullable = false)
+    private boolean active = true;
 
     // Default Constructor
     public User() {
@@ -66,5 +70,13 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+    
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }

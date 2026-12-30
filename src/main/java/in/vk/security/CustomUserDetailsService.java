@@ -2,6 +2,7 @@
 package in.vk.security;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -39,12 +40,17 @@ public class CustomUserDetailsService implements UserDetailsService {
         }
 
         // Return Spring Security user details
-        return new org.springframework.security.core.userdetails.User(
-                user.getEmail(),
-                user.getPassword(),
-                java.util.List.of(
-                    new SimpleGrantedAuthority(role)
-                )
-        );
+
+return new org.springframework.security.core.userdetails.User(
+        user.getEmail(),
+        user.getPassword(),
+        user.isActive(),  // enabled
+        true,             // accountNonExpired
+        true,             // credentialsNonExpired
+        true,             // accountNonLocked
+        java.util.List.of(
+            new SimpleGrantedAuthority(role)
+        )
+);
     }
 }
