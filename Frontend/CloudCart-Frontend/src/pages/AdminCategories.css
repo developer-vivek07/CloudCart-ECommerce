@@ -1,0 +1,379 @@
+
+.admin-categories-page {
+  min-height: 100%;
+  padding: 30px;
+  background: #f5f6fa;
+}
+
+.categories-header,
+.category-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.categories-header {
+  margin-bottom: 28px;
+}
+
+.categories-header h1 {
+  color: #172033;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.categories-header p {
+  color: #737b8c;
+  font-size: 15px;
+}
+
+.category-refresh-btn {
+  padding: 11px 18px;
+  background: white;
+  border: 1px solid #dce0e8;
+  border-radius: 7px;
+  color: #172033;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-refresh-btn:hover {
+  background: #f0f3f8;
+}
+
+.category-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.category-summary-card,
+.category-form-container,
+.category-list-section {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.category-summary-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.category-summary-card:hover {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+
+.category-summary-card span {
+  color: #737b8c;
+  font-size: 14px;
+}
+
+.category-summary-card h2 {
+  margin-top: 12px;
+  color: #172033;
+  font-size: 28px;
+}
+
+.category-form-container {
+  margin-bottom: 25px;
+}
+
+.category-form-container h2,
+.category-list-section h2 {
+  color: #172033;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.category-form {
+  width: 100%;
+  max-width: 750px;
+}
+
+.category-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.category-form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #394356;
+}
+
+.category-form-group input,
+.category-form-group textarea,
+.category-form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce0e8;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background: white;
+  color: #172033;
+}
+
+.category-form-group input:focus,
+.category-form-group textarea:focus,
+.category-form-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.category-form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.category-form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.category-save-btn,
+.category-cancel-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-save-btn {
+  background: #172033;
+  color: white;
+}
+
+.category-save-btn:hover:not(:disabled) {
+  background: #263b60;
+}
+
+.category-cancel-btn {
+  background: #e9edf5;
+  color: #172033;
+}
+
+.category-cancel-btn:hover {
+  background: #dce3f0;
+}
+
+.category-save-btn:disabled,
+.category-cancel-btn:disabled,
+.category-refresh-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.category-feedback {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #18794e;
+}
+
+.category-list-header {
+  margin-bottom: 18px;
+}
+
+.category-list-header h2 {
+  margin-bottom: 0;
+}
+
+.category-filters {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.category-filters input,
+.category-filters select {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #dce0e8;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  font-size: 14px;
+}
+
+.category-filters input:focus,
+.category-filters select:focus {
+  border-color: #2563eb;
+}
+
+.category-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.category-table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.category-table-wrapper th {
+  background: #f8f9fc;
+  padding: 15px;
+  text-align: left;
+  color: #626d80;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.category-table-wrapper td {
+  padding: 16px 15px;
+  border-top: 1px solid #edf0f4;
+  color: #394356;
+  font-size: 14px;
+}
+
+.category-table-wrapper tbody tr:hover {
+  background: #fafbfe;
+}
+
+.category-name {
+  font-weight: 600;
+  color: #172033 !important;
+}
+
+.category-status {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category-status.active {
+  background: #e6f6ed;
+  color: #18794e;
+}
+
+.category-status.inactive {
+  background: #fdebea;
+  color: #b42318;
+}
+
+.category-action-buttons {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.category-action-buttons button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-edit-btn {
+  background: #e9edf5;
+  color: #172033;
+}
+
+.category-edit-btn:hover {
+  background: #dce3f0;
+}
+
+.category-status-btn {
+  background: #fff3d9;
+  color: #8a5700;
+}
+
+.category-status-btn:hover {
+  background: #ffe8b5;
+}
+
+.category-delete-btn {
+  background: #fdebea;
+  color: #b42318;
+}
+
+.category-delete-btn:hover {
+  background: #fbd5d2;
+}
+
+.category-empty {
+  text-align: center;
+  padding: 30px !important;
+}
+
+.category-message {
+  padding: 50px 20px;
+  text-align: center;
+  color: #172033;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .category-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .category-filters {
+    width: 100%;
+  }
+
+  .category-filters input {
+    flex: 1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .admin-categories-page {
+    padding: 18px 12px;
+  }
+
+  .categories-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .categories-header h1 {
+    font-size: 24px;
+  }
+
+  .category-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .category-summary-card,
+  .category-form-container,
+  .category-list-section {
+    padding: 16px;
+  }
+
+  .category-filters {
+    flex-direction: column;
+  }
+
+  .category-filters input,
+  .category-filters select {
+    width: 100%;
+  }
+
+  .category-form-actions button {
+    flex: 1;
+  }
+}

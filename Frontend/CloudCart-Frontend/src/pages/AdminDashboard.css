@@ -1,0 +1,130 @@
+
+.dashboard-analytics {
+  margin-top: 30px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.analytics-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.analytics-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 21px;
+}
+
+.analytics-heading span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.order-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.order-status-item {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 55px;
+  align-items: center;
+  gap: 15px;
+}
+
+.order-status-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.order-status-info strong {
+  color: #172033;
+  font-size: 17px;
+}
+
+.status-progress-track {
+  height: 10px;
+  background: #edf0f4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.status-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.order-status-item small {
+  color: #64748b;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .dashboard-analytics {
+    padding: 20px;
+  }
+
+  .order-status-item {
+    grid-template-columns: 95px minmax(0, 1fr) 45px;
+    gap: 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .dashboard-analytics {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 11px;
+  }
+
+  .analytics-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .analytics-heading h2 {
+    font-size: 19px;
+  }
+
+  .order-status-list {
+    gap: 19px;
+  }
+
+  .order-status-item {
+    grid-template-columns: 75px minmax(0, 1fr) 38px;
+    gap: 7px;
+  }
+
+  .order-status-info {
+    font-size: 12px;
+  }
+
+  .order-status-info strong {
+    font-size: 15px;
+  }
+
+  .status-progress-track {
+    height: 8px;
+  }
+
+  .order-status-item small {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,174 @@
+
+/* =================================
+   CLOUDCART RESPONSIVE STYLES
+================================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .products,
+  .categories {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-content {
+    max-width: 700px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Tablet */
+@media (max-width: 768px) {
+  main {
+    min-height: calc(100vh - 60px);
+  }
+
+  .hero {
+    min-height: 400px;
+    padding: 55px 25px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .categories,
+  .products {
+    padding: 35px 20px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .product-card {
+    min-width: 0;
+  }
+
+  .product-image {
+    height: 190px;
+  }
+
+  .admin-users-page,
+  .admin-products-page,
+  .admin-categories-page,
+  .admin-orders-page {
+    padding: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 350px;
+    padding: 45px 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .categories,
+  .products {
+    padding: 30px 15px;
+  }
+
+  .category-grid,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 220px;
+  }
+
+  .product-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cart-page {
+    padding: 25px 15px;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+  }
+
+  .cart-summary {
+    width: 100%;
+  }
+
+  .admin-users-page,
+  .admin-products-page,
+  .admin-categories-page,
+  .admin-orders-page {
+    padding: 15px;
+  }
+
+  .admin-users-header,
+  .admin-products-header,
+  .admin-categories-header,
+  .admin-orders-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 400px) {
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .hero {
+    padding: 35px 15px;
+  }
+
+  .orders-filter {
+    gap: 6px;
+  }
+
+  .orders-filter button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .quantity-controls {
+    gap: 5px;
+  }
+
+  .cart-item-actions {
+    flex-wrap: wrap;
+  }
+}

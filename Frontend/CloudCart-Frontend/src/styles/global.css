@@ -1,0 +1,67 @@
+/* CLOUDCART GLOBAL STYLES */
+
+:root {
+  --shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text-main: #172033;
+  --text-muted: #64748b;
+  --border-color: #e5eaf2;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+main {
+  min-height: calc(100vh - 70px);
+}
+
+button,
+.shop-btn,
+.add-cart-btn,
+.checkout-btn,
+.view-details-btn {
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .22);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  color: #172033;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,141 @@
+
+/* CLOUDCART HOME PAGE */
+
+/* HERO SECTION */
+
+.hero {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 65px 8%;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.18), transparent 32%),
+    linear-gradient(120deg, #0f172a 0%, #172d50 55%, #1e40af 100%);
+  color: #ffffff;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.035),
+    0 0 0 70px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.hero-content h1 {
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #93c5fd;
+}
+
+.hero-content p {
+  max-width: 480px;
+  margin: 0 0 30px;
+  color: #dbeafe;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* SHOP BUTTON */
+
+.shop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 27px;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172033;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.shop-btn:hover {
+  background: #dbeafe;
+  border-color: #dbeafe;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.shop-btn:active {
+  transform: translateY(0);
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 380px;
+    padding: 55px 6%;
+  }
+
+  .hero::after {
+    width: 230px;
+    height: 230px;
+    right: -100px;
+    opacity: .5;
+  }
+
+  .hero-content {
+    max-width: 560px;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 350px;
+    padding: 45px 22px;
+  }
+
+  .hero-content h1 {
+    font-size: 35px;
+    letter-spacing: -1px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .shop-btn {
+    padding: 12px 22px;
+  }
+}

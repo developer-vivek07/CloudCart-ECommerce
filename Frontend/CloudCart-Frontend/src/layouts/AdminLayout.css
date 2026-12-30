@@ -1,0 +1,143 @@
+
+.admin-layout {
+  display: flex;
+  min-height: calc(100vh - 76px);
+  background: #f5f6fa;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #111c32;
+  color: white;
+  padding: 25px 15px;
+}
+
+.admin-sidebar-logo {
+  padding: 5px 15px 30px;
+  color: #60a5fa;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.admin-sidebar-logo span {
+  display: block;
+  margin-top: 7px;
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Navigation */
+.admin-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-sidebar-nav a,
+.admin-sidebar-footer a {
+  display: block;
+  padding: 13px 15px;
+  border-radius: 7px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar-nav a:hover,
+.admin-sidebar-nav a.active {
+  background: #2563eb;
+  color: white;
+}
+
+.admin-sidebar-nav a:focus-visible,
+.admin-sidebar-footer a:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Sidebar footer */
+.admin-sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid #334155;
+  padding-top: 20px;
+}
+
+.admin-sidebar-footer a:hover {
+  color: #60a5fa;
+}
+
+/* Main content */
+.admin-main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+  overflow-x: auto;
+}
+
+/* Tablet */
+@media (max-width: 750px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .admin-sidebar-logo {
+    padding: 5px 10px 15px;
+    font-size: 22px;
+  }
+
+  .admin-sidebar-nav {
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px 2px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #111c32;
+  }
+
+  .admin-sidebar-nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .admin-sidebar-footer {
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+
+  .admin-main-content {
+    padding: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .admin-sidebar {
+    padding: 12px;
+  }
+
+  .admin-sidebar-logo {
+    font-size: 20px;
+  }
+
+  .admin-sidebar-nav a,
+  .admin-sidebar-footer a {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .admin-main-content {
+    padding: 12px;
+  }
+}
